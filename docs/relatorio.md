@@ -5,7 +5,7 @@
 | Alvo | Biblioteca do Bairro, site fictício de laboratório |
 | Data | 30/12/2026 |
 | Autor | Felipe Vaz |
-| Classificação | CWE-89; A03:2021 Injection (OWASP Top 10); WSTG-INPV-05 |
+| Classificação | CWE-89; A05:2025 Injection (OWASP Top 10); WSTG-INPV-05 |
 | Gravidade | CVSS 3.1: **9.8 (crítica)**, `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` |
 | Situação | Corrigida e retestada |
 
@@ -22,12 +22,12 @@ A tela de login da área da equipe aceitava comandos SQL pelo campo usuário. Co
 
 ## Método
 
-Teste manual no navegador. Antes do ataque, uma aspa simples (`'`) sozinha no campo usuário devolveu erro 500 do banco — primeiro sinal de que a entrada chegava crua à consulta. Referência: OWASP WSTG-INPV-05 (Testing for SQL Injection).
+Teste manual no navegador, com orientação. Na preparação, o script `testar.py` enviou uma aspa no fim do usuário (`marta'`) e a versão com a falha respondeu com erro 500, sinal de que a entrada chegava crua à consulta. Referência: OWASP WSTG-INPV-05 (Testing for SQL Injection).
 
 ## Passo a passo
 
 1. Tela de login no ar em `127.0.0.1:5010` ([evidência](../evidencias/02-login-no-ar.png)).
-2. Campo **Usuário**: `marta' --`. Campo **Senha**: qualquer valor ([evidência](../evidencias/03-comando-digitado.png)).
+2. Campo **Usuário**: `marta' --`. Campo **Senha**: qualquer valor ([evidência](../evidencias/03-comando-digitado.png)). Na imagem há três tracinhos; o efeito é o mesmo, porque dois já iniciam o comentário.
 3. O site entrou como **Marta Exemplo, administradora**, exibindo as "Multas dos leitores", sem a senha correta ([evidência](../evidencias/04-prova-da-falha.png)).
 
 ## Causa
@@ -73,13 +73,13 @@ O banco trata os valores entregues por fora como dado puro. A aspa deixa de ter 
 
 Na porta 5011, a mesma entrada `marta' --` foi negada com "Usuário ou senha incorretos." (401) ([evidência](../evidencias/06-bloqueio.png)).
 
-## Conclusão, nas minhas palavras
+## Conclusão
 
-> No site com a falha, a aspa que eu digitei virou comando e o banco deixou de conferir a senha, então entrei como administradora sem saber a senha. Na versão corrigida, com a consulta parametrizada, a mesma aspa virou só texto e o acesso foi negado.
+No site com a falha, a aspa digitada virou comando e o banco deixou de conferir a senha. Na versão corrigida, com a consulta parametrizada, a mesma aspa virou só texto e o acesso foi negado.
 
 ## Referências
 
-- [OWASP Top 10:2021 — A03 Injection](https://owasp.org/Top10/A03_2021-Injection/)
+- [OWASP Top 10:2025, A05 Injection](https://owasp.org/Top10/2025/A05_2025-Injection/)
 - [OWASP WSTG — Testing for SQL Injection](https://owasp.org/www-project-web-security-testing-guide/)
 - [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
 - [CWE-89](https://cwe.mitre.org/data/definitions/89.html)
