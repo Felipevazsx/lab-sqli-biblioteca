@@ -1,0 +1,5 @@
+biblioteca.env
+*.sh
+*.py
+!vulneravel/app.py
+!corrigida/app.py
